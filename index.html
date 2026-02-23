@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Macro Checklist — Rotaciones Supp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c8963e;
+      --gold-light: #e8b95a;
+      --diamond: #7ab8d4;
+      --bg: #0a0c10;
+      --bg2: #0f1218;
+      --bg3: #161b24;
+      --text: #dde3ec;
+      --muted: #6b7685;
+      --green: #27ae60;
+      --red: #c0392b;
+      --purple: #8e6dbf;
+      --orange: #d4813a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      padding: 50px 40px 36px;
+      border-bottom: 1px solid #1e2530;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(122,184,212,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(200,150,62,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .header-badge {
+      display: inline-block;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 3px;
+      font-size: 11px;
+      color: var(--diamond);
+      border: 1px solid rgba(122,184,212,0.35);
+      padding: 4px 12px;
+      border-radius: 2px;
+      margin-bottom: 18px;
+      background: rgba(122,184,212,0.06);
+    }
+
+    header h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(38px, 7vw, 72px);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+
+    header h1 span { color: var(--gold); }
+
+    .header-meta {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-pill span { color: var(--gold); font-weight: 500; }
+
+    /* ── TIMER ── */
+    .timer-bar {
+      background: var(--bg3);
+      border-bottom: 1px solid #1e2530;
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .timer-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    .timer-display {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      min-width: 90px;
+      text-align: center;
+      transition: color 0.3s;
+    }
+
+    .timer-display.warning { color: #e67e22; }
+    .timer-display.danger  { color: #e74c3c; animation: blink 0.8s ease infinite; }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      font-size: 13px;
+      padding: 7px 18px;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-start {
+      background: var(--gold);
+      color: #0a0c10;
+    }
+    .btn-start:hover { background: var(--gold-light); }
+
+    .btn-reset {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid #1e2530;
+    }
+    .btn-reset:hover { border-color: var(--muted); color: var(--text); }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 3px;
+      background: #1e2530;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--diamond));
+      border-radius: 2px;
+      transition: width 1s linear;
+      width: 100%;
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* ── INTRO ── */
+    .intro-box {
+      background: var(--bg2);
+      border: 1px solid #1e2530;
+      border-left: 3px solid var(--diamond);
+      border-radius: 3px;
+      padding: 20px 24px;
+    }
+
+    .intro-box p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .intro-box p strong { color: var(--text); }
+
+    /* ── FASE CARD ── */
+    .fase-card {
+      background: var(--bg2);
+      border: 1px solid #1e2530;
+      border-radius: 4px;
+      overflow: hidden;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    .fase-card:nth-child(2) { animation-delay: 0.05s; }
+    .fase-card:nth-child(3) { animation-delay: 0.10s; }
+    .fase-card:nth-child(4) { animation-delay: 0.15s; }
+    .fase-card:nth-child(5) { animation-delay: 0.20s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fase-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 24px;
+      background: var(--bg3);
+      border-bottom: 1px solid #1e2530;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s;
+    }
+
+    .fase-header:hover { background: #1a2030; }
+
+    .fase-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .fase-info { flex: 1; }
+
+    .fase-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+
+    .fase-time {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .fase-progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fase-score {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16px;
+      letter-spacing: 1px;
+      color: var(--muted);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    .fase-score.complete { color: var(--green); }
+
+    .chevron {
+      color: var(--muted);
+      font-size: 14px;
+      transition: transform 0.25s;
+    }
+
+    .fase-card.open .chevron { transform: rotate(180deg); }
+
+    /* ── CHECKLIST BODY ── */
+    .fase-body {
+      display: none;
+      padding: 20px 24px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fase-card.open .fase-body { display: flex; }
+
+    /* ── DECISION ITEM ── */
+    .decision-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border: 1px solid #1e2530;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.01);
+      cursor: pointer;
+      transition: all 0.15s;
+      position: relative;
+    }
+
+    .decision-item:hover {
+      border-color: rgba(200,150,62,0.25);
+      background: rgba(200,150,62,0.02);
+    }
+
+    .decision-item.checked {
+      border-color: rgba(39,174,96,0.3);
+      background: rgba(39,174,96,0.04);
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border: 2px solid #2a3240;
+      border-radius: 2px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+
+    .decision-item.checked .check-box {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .decision-content { flex: 1; }
+
+    .decision-main {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.5;
+      transition: color 0.15s;
+    }
+
+    .decision-item.checked .decision-main {
+      color: var(--muted);
+      text-decoration: line-through;
+      text-decoration-color: rgba(107,118,133,0.5);
+    }
+
+    .decision-detail {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 4px;
+      font-weight: 300;
+    }
+
+    .decision-tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 2px;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .tag-ask    { background: rgba(122,184,212,0.1);  color: var(--diamond); border: 1px solid rgba(122,184,212,0.25); }
+    .tag-tell   { background: rgba(200,150,62,0.1);   color: var(--gold);    border: 1px solid rgba(200,150,62,0.25); }
+    .tag-watch  { background: rgba(142,109,191,0.1);  color: var(--purple);  border: 1px solid rgba(142,109,191,0.25);}
+    .tag-replay { background: rgba(212,129,58,0.1);   color: var(--orange);  border: 1px solid rgba(212,129,58,0.25); }
+
+    /* ── NOTA ── */
+    .fase-nota {
+      background: rgba(200,150,62,0.05);
+      border: 1px solid rgba(200,150,62,0.15);
+      border-radius: 3px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 4px;
+    }
+
+    .fase-nota strong { color: var(--gold-light); }
+
+    /* ── RESUMEN FINAL ── */
+    .summary-card {
+      background: var(--bg2);
+      border: 1px solid #1e2530;
+      border-radius: 4px;
+      padding: 28px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .summary-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .summary-stat {
+      background: var(--bg3);
+      border: 1px solid #1e2530;
+      border-radius: 3px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .summary-stat .stat-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .summary-stat .stat-label {
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .reset-all-btn {
+      align-self: flex-start;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      font-size: 13px;
+      padding: 8px 20px;
+      border-radius: 2px;
+      border: 1px solid #1e2530;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .reset-all-btn:hover { border-color: var(--red); color: #e74c3c; }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 12px;
+      border-top: 1px solid #1e2530;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">EJERCICIO · 14 MIN · PRIMERA SESIÓN</div>
+  <h1>MACRO<br /><span>ROTACIONES</span></h1>
+  <div class="header-meta">
+    <div class="meta-pill">⏱ Duración: <span>14 min</span></div>
+    <div class="meta-pill">🎯 Rol: <span>Support</span></div>
+    <div class="meta-pill">🏆 Objetivo: <span>Platino → Diamante</span></div>
+  </div>
+</header>
+
+<!-- TIMER STICKY -->
+<div class="timer-bar">
+  <div>
+    <div class="timer-label">TIEMPO RESTANTE</div>
+    <div class="progress-bar-wrap" style="width:180px; margin-top:6px;">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+  </div>
+  <div class="timer-display" id="timerDisplay">14:00</div>
+  <div class="timer-controls">
+    <button class="btn btn-start" id="btnStart" onclick="toggleTimer()">INICIAR</button>
+    <button class="btn btn-reset" onclick="resetTimer()">RESET</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- INTRO -->
+  <div class="intro-box">
+    <p>
+      Este checklist cubre las <strong>decisiones de rotación del supp por fase de partida</strong>. 
+      Úsalo como guía de conversación: abre cada fase, repasa cada punto con el jugador y márcalo al hablar de él. 
+      El objetivo es que entienda <strong>cuándo rotar, por qué y qué sacrifica al hacerlo</strong>.
+    </p>
+  </div>
+
+  <!-- FASE 1: LANING -->
+  <div class="fase-card open" id="fase1">
+    <div class="fase-header" onclick="toggleFase('fase1')">
+      <div class="fase-icon" style="background:rgba(200,150,62,0.1); border:1px solid rgba(200,150,62,0.25);">🏕️</div>
+      <div class="fase-info">
+        <div class="fase-name">Fase 1 — Laning</div>
+        <div class="fase-time">0:00 – 14:00 min de partida</div>
+      </div>
+      <div class="fase-progress">
+        <div class="fase-score" id="score-fase1">0/5</div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="fase-body">
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase1')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿Sé en qué posición está el jungler rival antes de rotar?</div>
+          <div class="decision-detail">Rotar sin saber dónde está el jg enemigo es regalar una muerte. Antes de salir de botlane hay que tener visión del rio o el jg contario visto en otro lado del mapa.</div>
+          <span class="decision-tag tag-ask">Preguntar al jugador</span>
+        </div>
+      </div>
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase1')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿Mi ADC tiene la oleada empujada o bajo control antes de irme?</div>
+          <div class="decision-detail">Si la oleada está en nuestra torreta o rebotando hacia la base rival, el ADC puede farmear seguro. Si está en el centro, rotar deja al ADC expuesto y pierde farm o muere.</div>
+          <span class="decision-tag tag-tell">Explicar concepto</span>
+        </div>
+      </div>
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase1')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿Tenemos prio de botlane antes de rotar a mid?</div>
+          <div class="decision-detail">Prio significa que acabas de ganar el intercambio o que empujaste la ola. Sin prio, rotar significa perder botlane por nada. Con prio, la rotación tiene sentido porque el rival no puede castigar.</div>
+          <span class="decision-tag tag-tell">Explicar concepto</span>
+        </div>
+      </div>
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase1')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿El mid necesita ayuda o ya ganó su línea?</div>
+          <div class="decision-detail">No siempre vale la pena rotar a mid. Si el midlaner ya va ganando o empujado, la rotación tiene bajo impacto. Hay que ir donde el gancho sea mayor: un mid que va perdiendo o que necesita establecer visión de dragon.</div>
+          <span class="decision-tag tag-ask">Preguntar al jugador</span>
+        </div>
+      </div>
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase1')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿Llego a tiempo para el primer dragón?</div>
+          <div class="decision-detail">El primer drag aparece a los 5:00. Hay que anticipar la rotación con visión antes de que salga. En Platino se reacciona; en Diamante se prepara. La regla: wards puestos 60 segundos antes de que spawne.</div>
+          <span class="decision-tag tag-replay">Ver en replay</span>
+        </div>
+      </div>
+
+      <div class="fase-nota">
+        <strong>💬 Pregunta de reflexión para el jugador:</strong> "¿Cuántas veces en la última semana rotaste a mid sin tener prio y sin saber dónde estaba el jg rival? ¿Qué pasó?"
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FASE 2: MID GAME -->
+  <div class="fase-card" id="fase2">
+    <div class="fase-header" onclick="toggleFase('fase2')">
+      <div class="fase-icon" style="background:rgba(122,184,212,0.1); border:1px solid rgba(122,184,212,0.25);">⚔️</div>
+      <div class="fase-info">
+        <div class="fase-name">Fase 2 — Mid Game</div>
+        <div class="fase-time">14:00 – 25:00 min de partida</div>
+      </div>
+      <div class="fase-progress">
+        <div class="fase-score" id="score-fase2">0/4</div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="fase-body">
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase2')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿Estoy acompañando al carry más relevante o al que más necesita peel?</div>
+          <div class="decision-detail">El mid game es cuando el supp deja de estar "pegado al ADC" por obligación. La pregunta es: ¿quién de mi equipo crea más con mi presencia? A veces es el jg, el top o el mid, no el ADC.</div>
+          <span class="decision-tag tag-ask">Preguntar al jugador</span>
+        </div>
+      </div>
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase2')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿Dónde hay que poner visión antes de cada pelea o objetivo?</div>
+          <div class="decision-detail">En mid game las peleas se montan alrededor de objetivos. El supp tiene que tener una ruta mental de visión: cuáles son los chokepoints de flanco, qué arbusto puede esconder al asesino rival, cuándo limpiar los wards rivales.</div>
+          <span class="decision-tag tag-tell">Explicar concepto</span>
+        </div>
+      </div>
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase2')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿Cuándo debo rotar a splitpush de mi equipo para apoyar vs cuándo mantenerme en el grupo?</div>
+          <div class="decision-detail">Si un carry está splitpusheando y el equipo rival colapsa sobre él, a veces rotar es más valioso que pelear 4v5 en mid. Decisión basada en: ¿puedo llegar a tiempo? ¿Tiene el splitpusher escape si no llego?</div>
+          <span class="decision-tag tag-watch">Identificar patrón</span>
+        </div>
+      </div>
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase2')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿Rotar es más valioso que quedarme en mi línea empujando?</div>
+          <div class="decision-detail">En elo bajo se sobrevalora el "estar en línea". El supp casi nunca debería farmear torre solo en mid game. La movilidad y presencia del supp es su farmeo: generar kills, objetivos y visión.</div>
+          <span class="decision-tag tag-tell">Explicar concepto</span>
+        </div>
+      </div>
+
+      <div class="fase-nota">
+        <strong>💬 Pregunta de reflexión:</strong> "¿Tienes un patrón claro de a quién acompañas en el mid game o lo decides sobre la marcha sin criterio fijo?"
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FASE 3: OBJETIVOS -->
+  <div class="fase-card" id="fase3">
+    <div class="fase-header" onclick="toggleFase('fase3')">
+      <div class="fase-icon" style="background:rgba(142,109,191,0.1); border:1px solid rgba(142,109,191,0.25);">🐉</div>
+      <div class="fase-info">
+        <div class="fase-name">Fase 3 — Objetivos Mayores</div>
+        <div class="fase-time">Dragón alma / Barón Nashor</div>
+      </div>
+      <div class="fase-progress">
+        <div class="fase-score" id="score-fase3">0/4</div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="fase-body">
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase3')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿Tengo visión de los flancos antes de que el equipo entre al pit?</div>
+          <div class="decision-detail">La muerte más cara del juego es morir flanqueado cuando estás haciendo barón. El supp tiene que garantizar que los arbustos de trinket y los chokepoints están wardados o limpiados antes de empezar.</div>
+          <span class="decision-tag tag-tell">Explicar concepto</span>
+        </div>
+      </div>
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase3')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿Hemos limpiado los wards rivales de la zona del objetivo?</div>
+          <div class="decision-detail">Si el rival tiene visión del pit, saben cuándo entráis y pueden planificar el flanco o el steal. La secuencia correcta es: limpiar wards rivales → poner los propios → empezar el objetivo.</div>
+          <span class="decision-tag tag-replay">Ver en replay</span>
+        </div>
+      </div>
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase3')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿Mi posición en el objetivo me permite peel o iniciar según el comp?</div>
+          <div class="decision-detail">Según si el supp es engage o peel, su posición durante el smite del objetivo cambia. Un Thresh puede flanquear para enganchar. Un Lulu tiene que estar pegado al carry por si el rival intenta steal + colapso.</div>
+          <span class="decision-tag tag-ask">Preguntar al jugador</span>
+        </div>
+      </div>
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase3')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿Cuándo NO pelear por el objetivo aunque spawne?</div>
+          <div class="decision-detail">A veces barón spawna pero el equipo está en desventaja de recursos, el mid está muerto o el rival tiene engage gratuito. Saber cuándo conceder el objetivo para no perder el juego completo es macro avanzada.</div>
+          <span class="decision-tag tag-watch">Identificar patrón</span>
+        </div>
+      </div>
+
+      <div class="fase-nota">
+        <strong>💬 Pregunta de reflexión:</strong> "Piensa en la última vez que perdiste un barón. ¿Había wards puestos? ¿Habíais limpiado los del rival? ¿Había visión de flanco?"
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FASE 4: LATE GAME -->
+  <div class="fase-card" id="fase4">
+    <div class="fase-header" onclick="toggleFase('fase4')">
+      <div class="fase-icon" style="background:rgba(212,129,58,0.1); border:1px solid rgba(212,129,58,0.25);">🏰</div>
+      <div class="fase-info">
+        <div class="fase-name">Fase 4 — Late Game</div>
+        <div class="fase-time">Sieges, base y cierre</div>
+      </div>
+      <div class="fase-progress">
+        <div class="fase-score" id="score-fase4">0/3</div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="fase-body">
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase4')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿Qué hago cuando el equipo está en base tras ganar una pelea?</div>
+          <div class="decision-detail">Tras ganar una pelea el supp tiene que decidir: ¿pusheamos la torre más cercana, vamos a barón, o splitpusheamos? El error más común en Platino es celebrar la pelea en el sitio y no convertirla en un objetivo concreto.</div>
+          <span class="decision-tag tag-tell">Explicar concepto</span>
+        </div>
+      </div>
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase4')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿Cuándo debo quedarme con el carry y cuándo iniciar yo primero?</div>
+          <div class="decision-detail">En late game muchos supps tienen miedo de iniciar porque "son el supp". Pero si tienes un carry fed, a veces el trabajo es crear el caos para que él cierre. Saber leer esto es la diferencia de elo.</div>
+          <span class="decision-tag tag-ask">Preguntar al jugador</span>
+        </div>
+      </div>
+
+      <div class="decision-item" onclick="toggleCheck(this, 'fase4')">
+        <div class="check-box"></div>
+        <div class="decision-content">
+          <div class="decision-main">¿Tengo visión de la base rival antes de entrar?</div>
+          <div class="decision-detail">Los flancos en base son los más mortales del juego. Un supp que entra ciego a la base rival sin visión de los arbustos laterales puede provocar un wipe cuando el equipo iba ganando 5-0 en kills.</div>
+          <span class="decision-tag tag-replay">Ver en replay</span>
+        </div>
+      </div>
+
+      <div class="fase-nota">
+        <strong>💬 Tarea para casa:</strong> En las próximas 5 partidas, al acabar cada una, anotar: "¿Hubo alguna rotación que hice mal? ¿Cuál era la decisión correcta según este checklist?"
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RESUMEN -->
+  <div class="summary-card">
+    <div class="summary-title">📊 RESUMEN DEL EJERCICIO</div>
+    <div class="summary-grid">
+      <div class="summary-stat">
+        <div class="stat-val" id="totalChecked">0</div>
+        <div class="stat-label">Puntos repasados</div>
+      </div>
+      <div class="summary-stat">
+        <div class="stat-val" id="totalItems">16</div>
+        <div class="stat-label">Total de decisiones</div>
+      </div>
+      <div class="summary-stat">
+        <div class="stat-val" id="pctChecked">0%</div>
+        <div class="stat-label">Completado</div>
+      </div>
+    </div>
+    <button class="reset-all-btn" onclick="resetAll()">↺ REINICIAR TODO</button>
+  </div>
+
+</main>
+
+<footer>
+  MACRO · ROTACIONES SUPP · 14 MIN · SESIÓN 1
+</footer>
+
+<script>
+  // ── TIMER ──
+  let totalSeconds = 14 * 60;
+  let remaining = totalSeconds;
+  let interval = null;
+  let running = false;
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function updateTimerDisplay() {
+    const m = Math.floor(remaining / 60);
+    const s = remaining % 60;
+    const el = document.getElementById('timerDisplay');
+    el.textContent = pad(m) + ':' + pad(s);
+    el.className = 'timer-display';
+    if (remaining <= 120 && remaining > 60) el.classList.add('warning');
+    if (remaining <= 60) el.classList.add('danger');
+
+    const pct = (remaining / totalSeconds) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById('btnStart');
+    if (!running) {
+      running = true;
+      btn.textContent = 'PAUSAR';
+      interval = setInterval(() => {
+        if (remaining > 0) {
+          remaining--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(interval);
+          running = false;
+          btn.textContent = 'INICIAR';
+          document.getElementById('timerDisplay').textContent = '00:00';
+        }
+      }, 1000);
+    } else {
+      running = false;
+      btn.textContent = 'CONTINUAR';
+      clearInterval(interval);
+    }
+  }
+
+  function resetTimer() {
+    clearInterval(interval);
+    running = false;
+    remaining = totalSeconds;
+    document.getElementById('btnStart').textContent = 'INICIAR';
+    updateTimerDisplay();
+  }
+
+  // ── CHECKLIST ──
+  const faseCounts = {
+    fase1: 0, fase2: 0, fase3: 0, fase4: 0
+  };
+
+  function toggleCheck(el, faseId) {
+    const wasChecked = el.classList.contains('checked');
+    el.classList.toggle('checked');
+    faseCounts[faseId] += wasChecked ? -1 : 1;
+    updateScores();
+  }
+
+  function updateScores() {
+    const faseTotals = { fase1: 5, fase2: 4, fase3: 4, fase4: 3 };
+    let totalChecked = 0;
+    let totalItems = 0;
+
+    for (const [id, count] of Object.entries(faseCounts)) {
+      const total = faseTotals[id];
+      totalItems += total;
+      totalChecked += count;
+      const scoreEl = document.getElementById('score-' + id);
+      scoreEl.textContent = count + '/' + total;
+      scoreEl.className = 'fase-score' + (count === total ? ' complete' : '');
+    }
+
+    document.getElementById('totalChecked').textContent = totalChecked;
+    document.getElementById('totalItems').textContent = totalItems;
+    document.getElementById('pctChecked').textContent = Math.round((totalChecked / totalItems) * 100) + '%';
+  }
+
+  function toggleFase(faseId) {
+    const card = document.getElementById(faseId);
+    card.classList.toggle('open');
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.decision-item.checked').forEach(el => el.classList.remove('checked'));
+    for (const key in faseCounts) faseCounts[key] = 0;
+    updateScores();
+  }
+
+  updateTimerDisplay();
+</script>
+</body>
+</html>
